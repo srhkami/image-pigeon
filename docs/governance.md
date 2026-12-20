@@ -1,14 +1,17 @@
 ---
 type: governance
 schema_version: 1
-status: current
-canonical: true
+status: archived
+canonical: false
+archived_at: 2026-12-20
 scope: image-pigeon
 path_semantics: repository-root-relative
 updated_at: 2026-07-29
 ---
 
-# image-pigeon 文件治理
+# image-pigeon 舊制文件治理（已封存）
+
+> 以下規則僅供解讀舊文件，不再適用。現行制度見根目錄 [AGENTS.md](../AGENTS.md)，唯一排程入口為 [WORKS.md](../WORKS.md)。
 
 ## Authority
 

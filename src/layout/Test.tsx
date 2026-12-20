@@ -97,9 +97,14 @@ function SortableItem({ id, label }: { id: string; label: string }) {
         isDragging ? 'opacity-50' : ''
       }`}
     >
-      <button {...listeners} className="btn btn-sm btn-ghost cursor-grab">
+      <Button
+        {...listeners}
+        size='sm'
+        style='ghost'
+        className='cursor-grab'
+      >
         ⠿
-      </button>
+      </Button>
       {label}
 
     </div>

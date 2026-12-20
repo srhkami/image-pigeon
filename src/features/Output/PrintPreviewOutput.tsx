@@ -1,4 +1,4 @@
-import {Alert, Button, Col, FormInputCol, Row} from '@/component'
+import {Alert, Button, Col, FormInputCol, Input, Row, Select} from '@/component'
 import {SubmitHandler, useForm} from 'react-hook-form'
 import {FiPrinter} from 'react-icons/fi'
 import {IoMdAlert} from 'react-icons/io'
@@ -54,24 +54,24 @@ export default function PrintPreviewOutput({
         </Alert>
       </Col>
       <FormInputCol xs={12} label='文件標題' error={errors.title?.message}>
-        <input
+        <Input
           type='text'
-          className='input w-full'
+          className='w-full'
           {...register('title', {required: '請填寫文件標題'})}
         />
       </FormInputCol>
       <FormInputCol xs={6} label='說明文字對齊' error={errors.alignVertical?.message}>
-        <select className='select w-full' id='print_align_vertical' {...register('alignVertical')}>
+        <Select className='w-full' id='print_align_vertical' {...register('alignVertical')}>
           <option value='top'>垂直置頂</option>
           <option value='center'>垂直置中</option>
-        </select>
+        </Select>
       </FormInputCol>
       <FormInputCol xs={6} label='字體大小' error={errors.fontSize?.message}>
-        <select className='select w-full' id='print_font_size' {...register('fontSize')}>
+        <Select className='w-full' id='print_font_size' {...register('fontSize')}>
           <option value='16'>16（小）</option>
           <option value='18'>18（中）</option>
           <option value='20'>20（大）</option>
-        </select>
+        </Select>
       </FormInputCol>
       <Col xs={12} className='mt-6'>
         <Button

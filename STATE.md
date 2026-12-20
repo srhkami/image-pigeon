@@ -1,7 +1,8 @@
 ---
 type: state
 schema_version: 1
-canonical: true
+canonical: false
+archived_at: 2026-12-20
 governance_mode: project-state-v1
 path_semantics: repository-root-relative
 scope:
@@ -154,7 +155,11 @@ recent_results:
 last_reconciled: 2026-11-03
 ---
 
-# image-pigeon 專案狀態
+# image-pigeon 舊制狀態快照
+
+> 2026-12-20 已切換至工作線計畫制。現行指引見 [AGENTS.md](AGENTS.md)，排程只看 [WORKS.md](WORKS.md)。檔首工作線與以下摘要均保留切換前的狀態，不代表現行待辦或授權。
+>
+> 切換時，使用者確認[圖片標記與局部放大](docs/plans/2026-10-30-image-annotation.md)本輪樣式人工驗收通過，指定從空排程開始。此為使用者回報，補充[當時的驗證結果](docs/result/2026-10-30-image-annotation-result.md)，非代理重測。舊版 Windows pywebview 診斷驗證缺口隨 [Python 執行階段退役](docs/result/2026-08-25-retire-python-runtime-result.md)留作歷史，不列為通過。沒有舊案轉入新排程。
 
 ## 目前摘要
 

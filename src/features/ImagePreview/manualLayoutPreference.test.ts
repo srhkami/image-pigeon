@@ -82,9 +82,9 @@ test('焦點預覽只把刪除放在右上，排版選擇器與旋轉控制同�
   const sourceText = readFileSync(new URL('./FocusImageCard.tsx', import.meta.url), 'utf8')
 
   assert.match(sourceText, /aria-label='刪除圖片'/)
-  assert.match(sourceText, /flex items-center justify-between[^>]*>\s*<span className='badge badge-outline'>#\{index \+ 1\}<\/span>\s*\{isActive &&\s*<button type='button' aria-label='刪除圖片'/)
+  assert.match(sourceText, /flex items-center justify-between[^>]*>\s*<Badge as='span' style='outline'>#\{index \+ 1\}<\/Badge>\s*\{isActive &&\s*<Button\s+type='button'\s+aria-label='刪除圖片'/)
   assert.doesNotMatch(sourceText, /badge-info'\}>\{orientation\}/)
-  assert.match(sourceText, /ml-auto[^>]*>\{LAYOUT_OPTIONS\.map/)
+  assert.match(sourceText, /ml-auto[^>]*>\s*\{LAYOUT_OPTIONS\.map/)
   assert.doesNotMatch(sourceText, /LAYOUT_OPTIONS\.map[\s\S]*btn btn-xs/)
   assert.doesNotMatch(sourceText, /absolute bottom-2 right-2[^>]*>\{LAYOUT_OPTIONS\.map/)
 })

@@ -102,14 +102,16 @@ export default function FocusImageEditor({viewModels, activeItemId, setActiveIte
   return (
     <div className='annotation-editor relative flex h-full min-h-0 w-full flex-col overflow-hidden'>
       {annotationEditor && selectedAnnotation && <div className='annotation-style-overlay pointer-events-none absolute inset-x-3 top-3 z-30 flex justify-center'>
-        <ImageAnnotationStylePanel key={JSON.stringify([annotationEditor.scope, selectedAnnotation.id])}
+        <ImageAnnotationStylePanel
+          key={JSON.stringify([annotationEditor.scope, selectedAnnotation.id])}
           selectedAnnotation={selectedAnnotation}
           onClearSelection={() => annotationEditor.onSelect(null)}
           onUpdateAnnotation={next => annotationEditor.onChange(activeAnnotations.map(annotation => annotation.id === next.id ? next : annotation), activeAnnotations)}
           onDeleteAnnotation={() => {
             annotationEditor.onChange(activeAnnotations.filter(annotation => annotation.id !== selectedAnnotation.id), activeAnnotations)
             annotationEditor.onSelect(null)
-          }}/>
+          }}
+        />
       </div>}
       <div className='grid h-full min-h-0 flex-1 grid-rows-5 overflow-hidden pt-10'>
         {visibleSlots.map(({index: viewModelIndex, distance, slotKey, viewModel}) => (

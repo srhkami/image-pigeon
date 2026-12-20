@@ -2,7 +2,7 @@ import {SubmitHandler, useForm} from "react-hook-form";
 import {Dispatch, SetStateAction, useEffect, useState} from "react";
 import toast from "react-hot-toast";
 import {CustomImage} from "@/utils/type.ts";
-import {Button, Col, FormInputCol, Row} from "@/component";
+import {Button, Checkbox, Col, FileInput, FormInputCol, Row, Select} from "@/component";
 import {showToast} from "@/utils/handleToast.ts";
 import {browserAssetStore} from "@/services/browserAssetStore.ts";
 import {applyImportResult} from "@/state/projectState.ts";
@@ -119,13 +119,17 @@ export default function UploadMultiple({
     <form onSubmit={handleSubmit(omSubmit)}>
       <Row>
         <FormInputCol xs={12} label='請選擇要導入的圖片（可多選）' error={errors.files?.message}>
-          <input id='files' type="file"
-                 multiple accept={SUPPORTED_IMAGE_FILE_ACCEPT} className="file-input w-full"
-                 {...filesRegistration}
-                 onChange={event => {
-                   filesRegistration.onChange(event)
-                   setSelectedFiles(Array.from(event.target.files ?? []))
-                 }}/>
+          <FileInput
+            id='files'
+            multiple
+            accept={SUPPORTED_IMAGE_FILE_ACCEPT}
+            className='w-full'
+            {...filesRegistration}
+            onChange={event => {
+              filesRegistration.onChange(event)
+              setSelectedFiles(Array.from(event.target.files ?? []))
+            }}
+          />
         </FormInputCol>
         {selectedFiles.length > 0 && (
               <div className='font-bold text-info text-sm mt-1'>
@@ -135,25 +139,30 @@ export default function UploadMultiple({
         <Col xs={12} className='divider mt-3 mb-1'>
         </Col>
         <FormInputCol xs={6} label='圖片壓縮品質' error={errors.quality?.message}>
-          <select className="select w-full" id='quality' defaultValue='75'
-                  {...register('quality')}>
+          <Select
+            className='w-full'
+            id='quality'
+            defaultValue='75'
+            {...register('quality')}
+          >
             <option value='50'>較低</option>
             <option value='75'>預設</option>
             <option value='90'>較高</option>
             <option value='100'>不壓縮</option>
-          </select>
+          </Select>
         </FormInputCol>
         <FormInputCol xs={6} label='壓縮最小尺寸' error={errors.min_size?.message}>
-          <select id='min_size' className="select w-full" {...register('min_size', {valueAsNumber: true})}>
+          <Select id='min_size' className='w-full' {...register('min_size', {valueAsNumber: true})}>
             <option value='500'>500 px</option>
             <option value='1000'>1000 px</option>
             <option value='2000'>2000 px</option>
-          </select>
+          </Select>
         </FormInputCol>
         <Col xs={12} className='mt-3 px-1'>
           <label className="label">
-            <input type="checkbox" className="checkbox"
-                   {...register('isFileNameMode')}/>
+            <Checkbox
+              {...register('isFileNameMode')}
+            />
             使用檔名作為每張圖片的備註，不套用預設備註
           </label>
         </Col>

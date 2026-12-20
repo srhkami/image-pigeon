@@ -6,6 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "check:frontend": "node scripts/frontend-check.mjs",
+    "check:frontend:all": "node scripts/frontend-check.mjs --all",
+    "fix:frontend": "node scripts/frontend-check.mjs --fix",
+    "test:frontend:rules": "node --test scripts/frontend-test.mjs",
     "lint": "eslint .",
     "test:frontend": "node --test tests/*.test.ts src/features/ImagePreview/*.test.ts src/features/PrintPreview/*.test.ts src/services/*.test.ts src/features/Upload/*.test.ts src/features/Output/*.test.ts",
     "preview": "vite preview",
@@ -20,6 +24,7 @@
     "@dnd-kit/modifiers": "^9.0.0",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@pigeon/daisyui": "file:vendor/pigeon-daisyui-2.18.0.tgz",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^25.9.5",
@@ -43,6 +48,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@pigeon/frontend-check": "file:vendor/pigeon-frontend-check-1.0.0.tgz",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^5.2.0",
@@ -52,7 +58,7 @@
     "eslint-plugin-react-refresh": "^0.4.26",
     "globals": "^16.5.0",
     "typescript": "~5.7.3",
-    "typescript-eslint": "^8.65.0",
+    "typescript-eslint": "8.67.0",
     "vite": "^7.3.6",
     "vite-plugin-singlefile": "2.3.4"
   }

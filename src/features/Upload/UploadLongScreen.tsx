@@ -2,7 +2,7 @@ import {useForm} from "react-hook-form";
 import {Dispatch, SetStateAction} from "react";
 import toast from "react-hot-toast";
 import {CustomImage} from "@/utils/type.ts";
-import {Button, Col, FormInputCol, Row} from "@/component";
+import {Button, Col, FileInput, FormInputCol, Row} from "@/component";
 import {showToast} from "@/utils/handleToast.ts";
 import {browserAssetStore} from "@/services/browserAssetStore.ts";
 import {applyImportResult} from "@/state/projectState.ts";
@@ -82,8 +82,13 @@ export default function UploadLongScreen({
     <form onSubmit={handleSubmit(omSubmit)}>
       <Row>
         <FormInputCol xs={12} label='請選擇要導入的長截圖（可多選）' error={errors.files?.message}>
-          <input id='id_image' type="file" accept={SUPPORTED_IMAGE_FILE_ACCEPT} className="file-input w-full" multiple
-                 {...register('files', {required: '請上傳圖片'})}/>
+          <FileInput
+            id='id_image'
+            accept={SUPPORTED_IMAGE_FILE_ACCEPT}
+            className='w-full'
+            multiple
+            {...register('files', {required: '請上傳圖片'})}
+          />
         </FormInputCol>
         <Col xs={12} className='mt-6'>
           <Button color='primary' shape='block'>

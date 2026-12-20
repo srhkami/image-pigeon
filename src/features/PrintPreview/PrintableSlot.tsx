@@ -101,8 +101,11 @@ export default function PrintableSlot({
   return (
     <div className={slotClassName} style={slotStyle}>
       <div className='print-slot-media' style={{position: 'relative'}}>
-        {Boolean(item.annotations?.length) && <ImageAnnotationLayer viewModel={item}
-          onLoad={() => onImageLoaded(item.itemId)} onError={() => onImageErrored(item.itemId)}/>}
+        {Boolean(item.annotations?.length) && <ImageAnnotationLayer
+          viewModel={item}
+          onLoad={() => onImageLoaded(item.itemId)}
+          onError={() => onImageErrored(item.itemId)}
+        />}
         {!item.annotations?.length && <img
           ref={imageRef}
           src={item.previewUrl}

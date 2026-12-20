@@ -123,7 +123,7 @@ test('四張排版提供單張與批次入口，並以一致的 2x2 縮圖與列
   assert.match(focusSource, /\['grid-4', '四張'\]/)
   assert.match(moveCardSource, /'grid-4': \{label: '四張', style: 'badge-/)
   assert.match(sidebarSource, /onBatchLayout: \(layout: LayoutPreference\) => void/)
-  assert.match(sidebarSource, /onBatchLayout\('grid-4'\)[\s\S]*?>四張/)
+  assert.match(sidebarSource, /onBatchLayout\('grid-4'\)\}[^>]*>\s*四張\s*<\/Button>/)
   assert.match(sidebarSource, /grid-cols-2 gap-1/)
   assert.match(appSource, /const batchLayout = \(layout: LayoutPreference\)/)
 
@@ -150,7 +150,7 @@ test('四張批次按鈕的語法樹確認四個選項同屬兩欄容器且未�
   const containers: ts.JsxElement[] = []
   const visit = (node: ts.Node) => {
     if (ts.isJsxElement(node) && node.openingElement.tagName.getText(tree) === 'div') {
-      const buttons = node.children.filter(ts.isJsxElement).filter((child) => child.openingElement.tagName.getText(tree) === 'button')
+      const buttons = node.children.filter(ts.isJsxElement).filter((child) => child.openingElement.tagName.getText(tree) === 'Button')
       if (buttons.some((button) => button.getText(tree).includes("onBatchLayout('grid-4')"))) containers.push(node)
     }
     ts.forEachChild(node, visit)
@@ -165,6 +165,7 @@ test('四張批次按鈕的語法樹確認四個選項同屬兩欄容器且未�
   assert.equal(buttons.length, 4)
   assert.deepEqual(buttons.map((button) => button.children.filter(ts.isJsxText).map((text) => text.text.trim()).join('')), ['上下', '左右', '四張', '六張'])
   for (const button of buttons) {
+    assert.equal(button.openingElement.tagName.getText(tree), 'Button')
     const disabled = button.openingElement.attributes.properties.filter(ts.isJsxAttribute).find((attribute) => attribute.name.getText(tree) === 'disabled')?.initializer
     assert.ok(disabled && ts.isJsxExpression(disabled) && disabled.expression)
     assert.equal(disabled.expression.getText(tree), '!hasSelection')
@@ -192,7 +193,7 @@ function loadLayoutComponents(reactOverride?: unknown) {
   }
   const PrintableSlot = loadComponent('./PrintableSlot.tsx', {'./printLayout.ts': {formatPrintImageNumber}})
   const PrintablePage = loadComponent('./PrintablePage.tsx', {'@/features/PrintPreview/PrintableSlot.tsx': {__esModule: true, default: PrintableSlot}})
-  const Thumbnail = loadComponent('../ImagePreview/CollagePageThumbnail.tsx')
+  const Thumbnail = loadComponent('../ImagePreview/CollagePageThumbnail.tsx', {'@/component': require('@pigeon/daisyui')})
   return {PrintablePage, Thumbnail, PrintableSlot}
 }
 

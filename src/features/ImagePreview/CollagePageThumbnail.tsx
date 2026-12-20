@@ -1,3 +1,4 @@
+import {Badge} from '@/component'
 import {ProjectItemViewModel} from '@/types/project.ts'
 import {twMerge} from 'tailwind-merge'
 import clsx from 'clsx'
@@ -181,8 +182,8 @@ export default function CollagePageThumbnail({
     >
       <div className='card-body px-2 py-2 space-y-1'>
         <div className='flex items-center justify-between'>
-          <span className='badge badge-xs badge-outline'>第 {pageIndex + 1} 頁</span>
-          <span className='badge badge-xs badge-soft'>{TEMPLATE_LABEL[page.template]}</span>
+          <Badge as='span' size='xs' style='outline'>第 {pageIndex + 1} 頁</Badge>
+          <Badge as='span' size='xs' style='soft'>{TEMPLATE_LABEL[page.template]}</Badge>
         </div>
         <div className='divider my-0'></div>
         <div className={twMerge('aspect-[210/297] rounded-sm border border-base-300 bg-white p-1 shadow-inner', getGridClass(page.template))}>

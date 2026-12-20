@@ -6,7 +6,7 @@ import clsx from 'clsx'
 import {AnnotationEditor, ProjectItemViewModel, ProjectV2} from '@/types/project.ts'
 import ImageAnnotationLayer from './ImageAnnotationLayer.tsx'
 import {updateItemLayoutPreference, updateItemRemark, updateItemRotation} from '@/state/projectState.ts'
-import {Button} from '@/component'
+import {Badge, Button, Textarea} from '@/component'
 import type {FocusSwitchDirection} from '@/features/ImagePreview/FocusImageEditor.tsx'
 
 type Props = {
@@ -64,45 +64,81 @@ export default function FocusImageCard({
   const saveRemark: SubmitHandler<RemarkForm> = () => setProject((prev) => updateItemRemark(prev, viewModel.itemId, getValues().remark))
 
 
-  return <div role={isActive ? 'article' : 'button'} tabIndex={isActive ? undefined : 0}
-              className={clsx('card bg-base-100 shadow border transition-all duration-300 flex flex-col items-center gap-2 w-full max-w-2xl', VISUAL_CLASS[distance] ?? VISUAL_CLASS[2], POSITION_CLASS[slotOffset] ?? 'translate-y-0', isActive && switchDirection && `focus-image-card-enter-${switchDirection}`, !isActive && 'cursor-pointer', isActive ? 'z-10' : 'z-0')}
-              onClick={() => !isActive && onActivate()}>
-    <div className='card-body w-full pt-2 pb-3'>
-      <div className='flex items-center justify-between'>
-        <span className='badge badge-outline'>#{index + 1}</span>
-        {isActive &&
-            <button type='button' aria-label='刪除圖片'
-                    className='btn btn-circle btn-sm btn-error'
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      onRemoveItem(viewModel.itemId)
-                    }}>
-                <FaXmark/>
-            </button>}
-      </div>
-      <figure className='relative aspect-video w-full overflow-hidden rounded-box bg-base-200/20'>
-        {isActive || viewModel.annotations?.length ? <div className='absolute inset-0'>
-          <ImageAnnotationLayer key={annotationEditor?.scope ?? 'readonly'} viewModel={viewModel} editor={isActive ? annotationEditor : undefined}/>
-        </div> : <div className='absolute inset-0 flex items-center justify-center'
-             style={{transform: `rotate(${viewModel.rotation}deg)`, transformOrigin: 'center'}}><img
-          src={viewModel.previewUrl} alt={viewModel.remark}
-          className={clsx('object-contain max-w-full max-h-full', isActive ? 'max-h-96' : 'max-h-20')}/></div>}
-      </figure>
-      {isActive && <>
+  return (
+    <div
+      role={isActive ? 'article' : 'button'}
+      tabIndex={isActive ? undefined : 0}
+      className={clsx('card bg-base-100 shadow border transition-all duration-300 flex flex-col items-center gap-2 w-full max-w-2xl', VISUAL_CLASS[distance] ?? VISUAL_CLASS[2], POSITION_CLASS[slotOffset] ?? 'translate-y-0', isActive && switchDirection && `focus-image-card-enter-${switchDirection}`, !isActive && 'cursor-pointer', isActive ? 'z-10' : 'z-0')}
+      onClick={() => !isActive && onActivate()}
+    >
+      <div className='card-body w-full pt-2 pb-3'>
+        <div className='flex items-center justify-between'>
+          <Badge as='span' style='outline'>#{index + 1}</Badge>
+          {isActive &&
+            <Button
+              type='button'
+              aria-label='刪除圖片'
+              shape='circle'
+              size='sm'
+              color='error'
+              onClick={(event) => {
+                event.stopPropagation();
+                onRemoveItem(viewModel.itemId)
+              }}
+            >
+              <FaXmark/>
+            </Button>}
+        </div>
+        <figure className='relative aspect-video w-full overflow-hidden rounded-box bg-base-200/20'>
+          {isActive || viewModel.annotations?.length ? <div className='absolute inset-0'>
+            <ImageAnnotationLayer key={annotationEditor?.scope ?? 'readonly'} viewModel={viewModel} editor={isActive ? annotationEditor : undefined}/>
+          </div> : <div
+            className='absolute inset-0 flex items-center justify-center'
+            style={{transform: `rotate(${viewModel.rotation}deg)`, transformOrigin: 'center'}}
+          >
+            <img
+              src={viewModel.previewUrl}
+              alt={viewModel.remark}
+              className={clsx('object-contain max-w-full max-h-full', isActive ? 'max-h-96' : 'max-h-20')}
+            />
+          </div>}
+        </figure>
+        {isActive && <>
           <div className='divider my-1'/>
-          <textarea className='textarea textarea-sm w-full'
-                    placeholder='可輸入多行' {...register('remark', {onBlur: saveRemark})} />
-          <div className='flex flex-wrap items-center gap-2 w-full'><Button color='info' style='ghost'
-                                                                            onClick={() => rotate(-90)}><FaArrowRotateLeft/>左轉</Button><Button
-              color='info' style='ghost' onClick={() => rotate(90)}><FaArrowRotateRight/>右轉</Button>
-              <div className='ml-auto flex flex-wrap gap-1'>{LAYOUT_OPTIONS.map(([value, label]) => <button key={value}
-                                                                                                            type='button'
-                                                                                                            aria-label={`排版方式：${label}`}
-                                                                                                            aria-pressed={viewModel.layoutPreference === value}
-                                                                                                            className={clsx('btn', viewModel.layoutPreference === value ? 'btn-primary' : 'btn-ghost')}
-                                                                                                            onClick={() => setProject((prev) => updateItemLayoutPreference(prev, viewModel.itemId, value))}>{label}</button>)}</div>
+          <Textarea
+            size='sm'
+            className='w-full'
+            placeholder='可輸入多行'
+            {...register('remark', {onBlur: saveRemark})}
+          />
+          <div className='flex flex-wrap items-center gap-2 w-full'>
+            <Button
+              color='info'
+              style='ghost'
+              onClick={() => rotate(-90)}
+            ><FaArrowRotateLeft/>左轉</Button>
+            <Button
+              color='info'
+              style='ghost'
+              onClick={() => rotate(90)}
+            ><FaArrowRotateRight/>右轉</Button>
+            <div className='ml-auto flex flex-wrap gap-1'>
+              {LAYOUT_OPTIONS.map(([value, label]) => (
+                <button
+                  key={value}
+                  type='button'
+                  aria-label={`排版方式：${label}`}
+                  aria-pressed={viewModel.layoutPreference === value}
+                  className={clsx('btn', viewModel.layoutPreference === value ? 'btn-primary' : 'btn-ghost')}
+                  onClick={() => setProject((prev) => updateItemLayoutPreference(prev, viewModel.itemId, value))}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-      </>}
+        </>}
+      </div>
     </div>
-  </div>
+  )
 }

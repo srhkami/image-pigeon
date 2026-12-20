@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {SubmitHandler, useForm} from 'react-hook-form'
 import {HiSaveAs} from 'react-icons/hi'
-import {Alert, Button, Col, FormInputCol, Row} from '@/component'
+import {Alert, Button, Col, FormInputCol, Input, Row} from '@/component'
 import {AlertLoading} from '@/layout'
 import {ProjectV2} from '@/types/project.ts'
 import {showToast} from '@/utils/handleToast.ts'
@@ -78,9 +78,9 @@ export default function SaveProject({project, itemCount, setProject}: Props) {
         </Alert>
       </Col>
       <FormInputCol xs={12} label='專案名稱' error={errors.projectName?.message}>
-        <input
+        <Input
           type='text'
-          className='input w-full'
+          className='w-full'
           {...register('projectName', {
             required: '請填寫專案名稱',
             validate: (value) => Boolean(value.trim()) || '請填寫專案名稱',

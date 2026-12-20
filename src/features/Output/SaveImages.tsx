@@ -3,7 +3,7 @@ import {SubmitHandler, useForm} from 'react-hook-form'
 import {IoMdAlert} from 'react-icons/io'
 import {LuImageDown} from 'react-icons/lu'
 
-import {Alert, Button, Col, FormInputCol, Row} from '@/component'
+import {Alert, Button, Checkbox, Col, FormInputCol, Input, Row} from '@/component'
 import {createImageExportZip, normalizeImageExportFilename} from '@/services/browserImageZip.ts'
 import {browserAssetStore} from '@/services/browserAssetStore.ts'
 import {ProjectV2} from '@/types/project.ts'
@@ -73,9 +73,9 @@ export default function SaveImages({project, itemCount}: Props) {
         </Alert>
       </Col>
       <FormInputCol xs={12} label='預設名稱' error={errors.title?.message}>
-        <input
+        <Input
           type='text'
-          className='input w-full'
+          className='w-full'
           disabled={isLoading}
           {...register('title', {
             required: '請填寫預設名稱',
@@ -83,9 +83,7 @@ export default function SaveImages({project, itemCount}: Props) {
           })}
         />
         <label className='label mt-2 text-sm'>
-          <input
-            type='checkbox'
-            className='checkbox'
+          <Checkbox
             disabled={isLoading}
             {...register('isRemarkMode')}
           />
@@ -108,7 +106,12 @@ export default function SaveImages({project, itemCount}: Props) {
             </Button>
           </div>
           :
-          <Button color='success' shape='block' disabled={itemCount === 0} onClick={handleSubmit(onSave)}>
+          <Button
+            color='success'
+            shape='block'
+            disabled={itemCount === 0}
+            onClick={handleSubmit(onSave)}
+          >
             <LuImageDown/>
             下載圖片 ZIP
           </Button>

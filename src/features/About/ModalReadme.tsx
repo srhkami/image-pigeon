@@ -30,11 +30,15 @@ export default function ModalReadme() {
       <Modal isShow={isShow} onHide={onHide} size='xl'>
         <ModalBody>
           <div className="prose">
-            <ReactMarkdown components={{
-              a: ({href, children}) => href && isAllowedExternalNavigation(href)
-                ? <a href={href} target='_blank' rel='noopener noreferrer'>{children}</a>
-                : <span>{children}</span>,
-            }}>{readmePath}</ReactMarkdown>
+            <ReactMarkdown
+              components={{
+                a: ({href, children}) => href && isAllowedExternalNavigation(href)
+                  ? <a href={href} target='_blank' rel='noopener noreferrer'>{children}</a>
+                  : <span>{children}</span>,
+              }}
+            >
+              {readmePath}
+            </ReactMarkdown>
           </div>
         </ModalBody>
         <ModalFooter>

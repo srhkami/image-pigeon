@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {existsSync, readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import test from 'node:test'
+import {Button} from '@pigeon/daisyui'
 import {runInNewContext} from 'node:vm'
 import {createElement, isValidElement, type ComponentType} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
@@ -63,6 +64,7 @@ function createToolbarHarness(initialDisabled = false, initialSelection?: ImageA
   let deletions = 0
   const notices: Array<{message: string; id?: string}> = []
   const Toolbar = loadComponent(panel ? readPanel() : readToolbar(), panel ? 'ImageAnnotationStylePanel.tsx' : 'ImageAnnotationToolbar.tsx', {
+    '@/component': {Button},
     'react-hot-toast': {__esModule: true, default: (message: string, options: {id?: string} = {}) => notices.push({message, id: options.id})},
     react: {
       ...require('react'),
@@ -115,7 +117,7 @@ function loadSidebar() {
     '@/features/Output/ModalOutput.tsx': stub('output'),
     '@/features/Upload/ModalImport.tsx': stub('import'),
     '../features/Upload/OpenProject.tsx': stub('open-project'),
-    '@/component': {Button: (props: Record<string, unknown>) => createElement('div', {'data-component': 'button'}, props.children as Parameters<typeof createElement>[2])},
+    '@/component': {Button},
     '@/features/ImagePreview/ImageAnnotationToolbar.tsx': {__esModule: true, default: ({disabled}: Props) =>
       createElement('div', {'data-annotation-toolbar': true, 'data-disabled': String(disabled)})},
   }) as ComponentType<Record<string, unknown>>
@@ -142,6 +144,12 @@ test('側欄只在編輯模式接入工具並依圖片數量停用，整理模�
   assert.match(editing, /data-annotation-toolbar="true" data-disabled="false"/)
   assert.match(empty, /data-annotation-toolbar="true" data-disabled="true"/)
   assert.doesNotMatch(sorting, /data-annotation-toolbar/)
+  const selected = renderToStaticMarkup(createElement(Sidebar, {...sidebarProps(true), selectedItemIds: new Set(['a'])}))
+  const batchButtons = (html: string) => [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)]
+    .filter(([, , content]) => /(?:取消選取|左轉|右轉|上下|左右|四張|六張|刪除已選圖片)$/.test(content))
+    .map(([, attrs]) => /\sdisabled=/.test(attrs))
+  assert.deepEqual(batchButtons(sorting), Array(8).fill(true))
+  assert.deepEqual(batchButtons(selected), Array(8).fill(false))
   for (const label of ['全選', '取消選取', '上下', '左右', '四張', '六張', '刪除已選圖片']) assert.ok(sorting.includes(label))
   for (const html of [editing, empty, sorting]) {
     for (const control of ['open-project', 'import', 'output']) assert.ok(html.includes(`data-component="${control}"`))
@@ -260,7 +268,7 @@ const selectedBox: ImageAnnotation = {id: 'box', kind: 'ellipse', x: 0.1, y: 0.2
 test('正式面板只含樣式控制，不顯示物件名稱；取消最左、刪除最後及五段下拉', () => {
   const h = createToolbarHarness(false, selectedBox, true)
   const nodes = elements(h.render())
-  const buttons = nodes.filter(node => node.type === 'button')
+  const buttons = nodes.filter(node => node.type === 'button' || node.type === Button)
   assert.equal(buttons[0].props['aria-label'], '取消選取')
   assert.equal(buttons[buttons.length - 1].props['aria-label'], '刪除標記')
   const width = h.find('框線粗細')
@@ -388,7 +396,7 @@ test('側欄布局保留窄版及桌面寬度、可捲動內容與不收縮的�
   assert.match(source, /w-49[\s\S]*min-\[521px\]:w-56/)
   assert.match(source, /min-h-0[\s\S]*overflow-y-auto/)
   assert.match(source, /shrink-0[^'\n]*border-t/)
-  assert.match(source, /<ModalOutput project=\{project\} setProject=\{setProject\} itemCount=\{itemCount\}/)
+  assert.match(source, /<ModalOutput\s+project=\{project\}\s+setProject=\{setProject\}\s+itemCount=\{itemCount\}/)
   const toolbar = readToolbar()
   assert.match(toolbar, /grid-cols-2/)
   assert.match(toolbar, /border-base-300/)

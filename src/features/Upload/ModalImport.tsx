@@ -1,4 +1,4 @@
-import {Alert, Modal, ModalBody, ModalHeader} from "@/component";
+import {Alert, Button, Modal, ModalBody, ModalHeader, Textarea} from "@/component";
 import {LuImageUp} from "react-icons/lu";
 import {IoMdAlert} from "react-icons/io";
 import AlertLoading from "../../layout/AlertLoading.tsx";
@@ -83,8 +83,12 @@ export default function ModalImport({
           <form className='mt-2 p-1'>
             <label className="floating-label">
               <span>圖片預設備註</span>
-              <textarea id='remark' className="textarea w-full" placeholder="圖片預設說明"
-                        {...register('remark')}></textarea>
+              <Textarea
+                id='remark'
+                className='w-full'
+                placeholder="圖片預設說明"
+                {...register('remark')}
+              />
             </label>
           </form>
           <Alert color='info' className='mt-2'>
@@ -96,24 +100,55 @@ export default function ModalImport({
             isLoading ?
               <div className='flex flex-col gap-3'>
                 <AlertLoading count={count}/>
-                <button type='button' className='btn btn-error btn-outline' onClick={handleHide}>取消處理</button>
+                <Button
+                  type='button'
+                  color='error'
+                  style='outline'
+                  onClick={handleHide}
+                >取消處理</Button>
               </div>
               :
               <div className="tabs tabs-lift mx-auto">
-                <input type="radio" name="my_tabs_3" className="tab" aria-label="一般圖片"
-                       checked={activeTab === 'multiple'} onChange={() => setActiveTab('multiple')}/>
+                <input
+                  type="radio"
+                  name="my_tabs_3"
+                  className="tab"
+                  aria-label="一般圖片"
+                  checked={activeTab === 'multiple'}
+                  onChange={() => setActiveTab('multiple')}
+                />
                 <div className="tab-content bg-base-100 border-base-300 p-6">
-                  <UploadMultiple setImages={setImages} defaultRemark={remark}
-                                  onHide={handleHide} setIsLoading={setIsLoading} setCount={setCount}
-                                  setProject={setProject}
-                                  pendingFiles={pendingFiles} beginImport={beginImport} finishImport={finishImport}/>
+                  <UploadMultiple
+                    setImages={setImages}
+                    defaultRemark={remark}
+                    onHide={handleHide}
+                    setIsLoading={setIsLoading}
+                    setCount={setCount}
+                    setProject={setProject}
+                    pendingFiles={pendingFiles}
+                    beginImport={beginImport}
+                    finishImport={finishImport}
+                  />
                 </div>
-                <input type="radio" name="my_tabs_3" className="tab" aria-label="長截圖分割"
-                       checked={activeTab === 'long-screen'} onChange={() => setActiveTab('long-screen')}/>
+                <input
+                  type="radio"
+                  name="my_tabs_3"
+                  className="tab"
+                  aria-label="長截圖分割"
+                  checked={activeTab === 'long-screen'}
+                  onChange={() => setActiveTab('long-screen')}
+                />
                 <div className="tab-content bg-base-100 border-base-300 p-6">
-                  <UploadLongScreen setImages={setImages} defaultRemark={remark}
-                                    onHide={handleHide} setIsLoading={setIsLoading} setCount={setCount}
-                                    setProject={setProject} beginImport={beginImport} finishImport={finishImport}/>
+                  <UploadLongScreen
+                    setImages={setImages}
+                    defaultRemark={remark}
+                    onHide={handleHide}
+                    setIsLoading={setIsLoading}
+                    setCount={setCount}
+                    setProject={setProject}
+                    beginImport={beginImport}
+                    finishImport={finishImport}
+                  />
                 </div>
               </div>
           }

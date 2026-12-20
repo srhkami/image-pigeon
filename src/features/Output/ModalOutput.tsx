@@ -22,8 +22,11 @@ export default function ModalOutput({project, setProject, itemCount, onEnterPrin
 
   return (
     <>
-      <Button color='success' disabled={itemCount === 0}
-              onClick={onShow}>
+      <Button
+        color='success'
+        disabled={itemCount === 0}
+        onClick={onShow}
+      >
         <BiSolidFileExport/>
         輸出檔案
       </Button>
@@ -34,7 +37,13 @@ export default function ModalOutput({project, setProject, itemCount, onEnterPrin
         </ModalHeader>
         <ModalBody>
           <div className="tabs tabs-lift">
-            <input type="radio" name="output_tabs" className="tab" aria-label="直接列印" defaultChecked/>
+            <input
+              type="radio"
+              name="output_tabs"
+              className="tab"
+              aria-label="直接列印"
+              defaultChecked
+            />
             <div className="tab-content bg-base-100 border-base-300 p-6">
               <PrintPreviewOutput
                 project={project}
@@ -43,15 +52,30 @@ export default function ModalOutput({project, setProject, itemCount, onEnterPrin
                 onEnterPrintPreview={onEnterPrintPreview}
               />
             </div>
-            <input type="radio" name="output_tabs" className="tab" aria-label="儲存專案"/>
+            <input
+              type="radio"
+              name="output_tabs"
+              className="tab"
+              aria-label="儲存專案"
+            />
             <div className="tab-content bg-base-100 border-base-300 p-6">
               <SaveProject project={project} setProject={setProject} itemCount={itemCount}/>
             </div>
-            <input type="radio" name="output_tabs" className="tab" aria-label="另存WORD"/>
+            <input
+              type="radio"
+              name="output_tabs"
+              className="tab"
+              aria-label="另存WORD"
+            />
             <div className="tab-content bg-base-100 border-base-300 p-6">
               <SaveWord project={project} itemCount={itemCount}/>
             </div>
-            <input type="radio" name="output_tabs" className="tab" aria-label="另存圖片"/>
+            <input
+              type="radio"
+              name="output_tabs"
+              className="tab"
+              aria-label="另存圖片"
+            />
             <div className="tab-content bg-base-100 border-base-300 p-6">
               <SaveImages project={project} itemCount={itemCount}/>
             </div>

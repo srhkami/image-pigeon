@@ -192,7 +192,7 @@ test('排序卡片將圖片置中並固定編號、排版、選取框與拖曳�
 test('側邊欄批次按鈕使用真正的 disabled 屬性且全部清除已退場', () => {
   const sidebarSource = readSource('../src/layout/Sidebar.tsx')
   assert.doesNotMatch(sidebarSource, /全部清除|onClearProject/)
-  assert.match(sidebarSource, /<button[^>]*disabled=\{!hasSelection\}/)
+  assert.equal([...sidebarSource.matchAll(/<Button\s[^<]*?disabled=\{!hasSelection\}/g)].length, 8)
   assert.match(sidebarSource, /<MdDeleteForever\/>刪除已選圖片/)
 })
 

@@ -52,7 +52,12 @@ export default function Button({
   );
 
   return (
-    <button onClick={onClick} className={classes} title={title} type={type}>
+    <button
+      onClick={onClick}
+      className={classes}
+      title={title}
+      type={type}
+    >
       {children}
     </button>
   );

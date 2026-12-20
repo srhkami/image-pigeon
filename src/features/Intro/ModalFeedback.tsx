@@ -10,8 +10,13 @@ export default function ModalFeedback() {
 
   return (
     <>
-      <Button color='info' size='sm' style='outline' className='ml-auto'
-              onClick={() => setIsModalShow(true)}>
+      <Button
+        color='info'
+        size='sm'
+        style='outline'
+        className='ml-auto'
+        onClick={() => setIsModalShow(true)}
+      >
         聯繫作者
       </Button>
       <Modal isShow={isModalShow} onHide={() => setIsModalShow(false)} closeButton>
@@ -20,7 +25,12 @@ export default function ModalFeedback() {
         </ModalHeader>
         <div className='flex'>
           <div className='flex-2/5 p-3'>
-            <a href={EXTERNAL_NAVIGATION_URLS.lineContact} className="" target='_blank' rel='noopener noreferrer'>
+            <a
+              href={EXTERNAL_NAVIGATION_URLS.lineContact}
+              className=""
+              target='_blank'
+              rel='noopener noreferrer'
+            >
               <img src={QRcode} alt="QR code"/>
             </a>
           </div>
@@ -28,8 +38,12 @@ export default function ModalFeedback() {
             如果您有任何問題或寶貴建議，歡迎讓我知道，您可以點擊或掃描左側 QR Code 直接私訊作者
             <div className='divider'></div>
             或者到「鴿手」中
-            <a className='link link-info'
-               href={EXTERNAL_NAVIGATION_URLS.feedbackForm} target='_blank' rel='noopener noreferrer'>
+            <a
+              className='link link-info'
+              href={EXTERNAL_NAVIGATION_URLS.feedbackForm}
+              target='_blank'
+              rel='noopener noreferrer'
+            >
               填寫表單
             </a>
             回覆

@@ -13,7 +13,8 @@ export default function TipCollapse({title, textList}:Props) {
     }
     return (
       <li className="list-row" key={index}>
-        <span className='mr-1'>{index}.</span>{text}
+        <span className='mr-1'>{index}.</span>
+        {text}
       </li>
     )
   })

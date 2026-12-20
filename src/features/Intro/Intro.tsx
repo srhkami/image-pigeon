@@ -3,7 +3,7 @@ import {MdNumbers} from "react-icons/md";
 import {AppVersionText} from "@/utils/log.ts";
 import ModalTip from "./ModalTip.tsx";
 import ModalFeedback from "./ModalFeedback.tsx";
-import {Badge, Col, Row} from "@/component";
+import {Badge, Button, Col, Row} from "@/component";
 import {EXTERNAL_NAVIGATION_URLS} from '@/services/browserExternalNavigation.ts'
 
 export default function Intro() {
@@ -30,9 +30,9 @@ export default function Intro() {
             <Col xs={9} className='text-lg font-bold flex items-center my-2'>
               <div className='col-span-3 text-lg font-bold flex items-center'>
                 點擊
-                <button className='btn btn-sm mx-2 btn-outline'>
+                <Button size='sm' style='outline' className='mx-2'>
                   輸出檔案
-                </button>
+                </Button>
                 按鈕
               </div>
             </Col>
@@ -65,8 +65,12 @@ export default function Intro() {
               {AppVersionText}
             </div>
             <div className='col-span-2 flex justify-end'>
-              <a className='btn btn-info btn-sm btn-outline' target='_blank' rel='noopener noreferrer'
-               href={EXTERNAL_NAVIGATION_URLS.updateFolder}>
+              <a
+                className='btn btn-info btn-sm btn-outline'
+                target='_blank'
+                rel='noopener noreferrer'
+                href={EXTERNAL_NAVIGATION_URLS.updateFolder}
+              >
               檢查新版
             </a>
             </div>
@@ -75,15 +79,23 @@ export default function Intro() {
           <div className='divider my-1 text-xs'>作者的網站</div>
           <Row>
             <Col xs={6} className='px-1'>
-              <a className='btn btn-outline w-full' target='_blank' rel='noopener noreferrer'
-                 href={EXTERNAL_NAVIGATION_URLS.pigeonHand}>
+              <a
+                className='btn btn-outline w-full'
+                target='_blank'
+                rel='noopener noreferrer'
+                href={EXTERNAL_NAVIGATION_URLS.pigeonHand}
+              >
                 <img src={`${import.meta.env.BASE_URL}Logo_PH.png`} alt="" className='w-4 h-4'/>
                 鴿手
               </a>
             </Col>
             <Col xs={6} className='px-1'>
-              <a className='btn btn-outline w-full' target='_blank' rel='noopener noreferrer'
-                 href={EXTERNAL_NAVIGATION_URLS.trafficPigeonHand}>
+              <a
+                className='btn btn-outline w-full'
+                target='_blank'
+                rel='noopener noreferrer'
+                href={EXTERNAL_NAVIGATION_URLS.trafficPigeonHand}
+              >
                 <img src={`${import.meta.env.BASE_URL}Logo_TP.png`} alt="" className='w-5 h-5'/>
                 交通鴿手
               </a>

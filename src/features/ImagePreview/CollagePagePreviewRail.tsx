@@ -43,16 +43,16 @@ export default function CollagePagePreviewRail({
     <aside className='m-3 p-4 w-50 rounded-lg border border-base-300 bg-base-100/70 min-h-0'>
       {/*<div className='card card-compact bg-base-100 border border-base-300/50 h-full'>*/}
 
-          <h3 className='card-title  flex justify-center items-center'>排版預覽</h3>
-          <div className='divider my-0 mb-1'></div>
-          <div className='h-full flex-1 overflow-y-auto pr-1 space-y-3'>
-            {!pages.length &&
+      <h3 className='card-title  flex justify-center items-center'>排版預覽</h3>
+      <div className='divider my-0 mb-1'></div>
+      <div className='h-full flex-1 overflow-y-auto pr-1 space-y-3'>
+        {!pages.length &&
             <div className='h-full flex justify-center items-center'>
-                <h1 className='text-xl opacity-50 text-center'>圖片排版 <br/>會顯示在此</h1>
+              <h1 className='text-xl opacity-50 text-center'>圖片排版 <br/>會顯示在此</h1>
             </div>
             }
 
-            {pages.map((page, pageIndex) => {
+        {pages.map((page, pageIndex) => {
               const isActivePage = pageIndex === activePageIndex
               const firstItemId = page.slots.find((slot) => slot.itemId)?.itemId ?? null
 
@@ -71,7 +71,7 @@ export default function CollagePagePreviewRail({
                 />
               )
             })}
-          </div>
+      </div>
       {/*</div>*/}
     </aside>
   )

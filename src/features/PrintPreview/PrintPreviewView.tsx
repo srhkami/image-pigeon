@@ -61,16 +61,16 @@ export default function PrintPreviewView({
       </main>
 
       <footer className='print-preview-chrome'>
-         <Button onClick={onBackToEditor}>返回編輯</Button>
+        <Button onClick={onBackToEditor}>返回編輯</Button>
         <div className='print-preview-pages'>
           共 {pages.length} 頁
         </div>
         <Button
-            onClick={onPrint}
-            color='primary'
-            className='ml-2'
-            disabled={!isReady}
-          >
+          onClick={onPrint}
+          color='primary'
+          className='ml-2'
+          disabled={!isReady}
+        >
             列印
           </Button>
       </footer>

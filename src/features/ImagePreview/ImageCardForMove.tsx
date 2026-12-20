@@ -1,3 +1,4 @@
+import {Badge} from '@/component'
 import {ChangeEvent, KeyboardEvent} from 'react'
 import {CgMenuGridR} from 'react-icons/cg'
 import {useSortable} from '@dnd-kit/sortable'
@@ -40,33 +41,51 @@ export default function ImageCardForMove({viewModel, index, isSelected, onToggle
   }
 
   return (
-    <div ref={setNodeRef} style={style}
-         className={twMerge('relative flex w-full items-center justify-center rounded-xl border bg-base-100 px-14 py-3 shadow-sm cursor-pointer select-none transition-colors', clsx({
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={twMerge('relative flex w-full items-center justify-center rounded-xl border bg-base-100 px-14 py-3 shadow-sm cursor-pointer select-none transition-colors', clsx({
            'border-accent/40 bg-accent/5 ring-2 ring-accent': isSelected,
            'border-warning/40 opacity-90 shadow-lg z-20 bg-accent/10': isDragging,
            'hover:border-accent/60': !isSelected,
          }))}
-         tabIndex={0} onClick={toggle} onKeyDown={handleCardKeyDown}>
-      <span className='absolute left-3 top-3 z-10 badge badge-outline'>#{index + 1}</span>
+      tabIndex={0}
+      onClick={toggle}
+      onKeyDown={handleCardKeyDown}
+    >
+      <Badge as='span' style='outline' className='absolute left-3 top-3 z-10'>#{index + 1}</Badge>
       <label className='absolute bottom-3 left-3 z-10 cursor-pointer label' onClick={(event) => event.stopPropagation()}>
-        <input type='checkbox' className='checkbox checkbox-primary' checked={isSelected}
-               onChange={handleCheckboxChange} aria-label={`選取圖片 ${index + 1}`}/>
+        <input
+          type='checkbox'
+          className='checkbox checkbox-primary'
+          checked={isSelected}
+          onChange={handleCheckboxChange}
+          aria-label={`選取圖片 ${index + 1}`}
+        />
         選取
       </label>
-      <button type='button'
-              className={twMerge('absolute left-3 top-1/2 -translate-y-1/2 z-10 btn btn-ghost btn-sm touch-none cursor-grab', clsx({'cursor-grabbing': isDragging}))}
-              {...attributes} {...listeners} onClick={(event) => event.stopPropagation()} title='拖曳排序'>
+      <button
+        type='button'
+        className={twMerge('absolute left-3 top-1/2 -translate-y-1/2 z-10 btn btn-ghost btn-sm touch-none cursor-grab', clsx({'cursor-grabbing': isDragging}))}
+        {...attributes}
+        {...listeners}
+        onClick={(event) => event.stopPropagation()}
+        title='拖曳排序'
+      >
         <CgMenuGridR className='text-lg'/> 拖曳排序
       </button>
 
       <figure
-        className='mx-auto flex aspect-video h-72 w-[32rem] max-w-full items-center justify-center overflow-hidden rounded-lg bg-base-200/50'>
-        {viewModel.annotations?.length ? <ImageAnnotationLayer viewModel={viewModel}/> : <div className='flex h-full w-full items-center justify-center'
-             style={{transform: `rotate(${viewModel.rotation}deg)`, transformOrigin: 'center'}}>
+        className='mx-auto flex aspect-video h-72 w-[32rem] max-w-full items-center justify-center overflow-hidden rounded-lg bg-base-200/50'
+      >
+        {viewModel.annotations?.length ? <ImageAnnotationLayer viewModel={viewModel}/> : <div
+          className='flex h-full w-full items-center justify-center'
+          style={{transform: `rotate(${viewModel.rotation}deg)`, transformOrigin: 'center'}}
+        >
           <img src={viewModel.previewUrl} alt={`圖片 ${index + 1}`} className='object-contain w-full h-full'/>
         </div>}
       </figure>
-      <span className={`absolute bottom-3 right-3 z-10 badge ${layoutTag.style}`}>{layoutTag.label}</span>
+      <Badge as='span' className={`absolute bottom-3 right-3 z-10 ${layoutTag.style}`}>{layoutTag.label}</Badge>
     </div>
   )
 }

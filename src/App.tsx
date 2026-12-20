@@ -197,25 +197,68 @@ function App() {
   }
 
   if (viewMode === 'print-preview') {
-    return <><PrintPreviewView project={project} title={printOptions.title} fontSize={printOptions.fontSize} alignVertical={printOptions.alignVertical} onBackToEditor={() => setViewMode('editor')}/><Toaster position='top-center' reverseOrder={false}/></>
+    return (
+      <>
+        <PrintPreviewView
+          project={project}
+          title={printOptions.title}
+          fontSize={printOptions.fontSize}
+          alignVertical={printOptions.alignVertical}
+          onBackToEditor={() => setViewMode('editor')}
+        />
+        <Toaster position='top-center' reverseOrder={false}/>
+      </>
+    )
   }
 
   return (
-    <div className='h-dvh overflow-hidden flex flex-col' onDragEnter={onDragEnter} onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}>
+    <div
+      className='h-dvh overflow-hidden flex flex-col'
+      onDragEnter={onDragEnter}
+      onDragOver={onDragOver}
+      onDragLeave={onDragLeave}
+      onDrop={onDrop}
+    >
       <Nav/>
       <div className='flex min-h-0 flex-1 overflow-hidden'>
-        <Sidebar setImages={setImages} itemCount={projectItemCount} project={project} setProject={setProject} sessionId={sessionId} onProjectOpened={startProjectSession}
-          isMoveMode={isMoveMode} setIsMoveMode={setIsMoveMode} selectedItemIds={selectedItemIds}
-          annotationEditor={annotationEditor} annotations={activeAnnotations}
-          onSelectAll={() => setSelectedItemIds(new Set(project.items.map((item) => item.id)))} onClearSelection={() => setSelectedItemIds(new Set())}
-          onBatchRotate={batchRotate} onBatchLayout={batchLayout} onRemoveSelected={removeSelectedItems}
-          onPrintPreview={(options) => { setPrintOptions(options); setViewMode('print-preview') }} isImportModalOpen={isImportModalOpen}
-          pendingImportFiles={pendingImportFiles} onOpenImport={() => onOpenImport()} onCloseImport={onCloseImport}/>
+        <Sidebar
+          setImages={setImages}
+          itemCount={projectItemCount}
+          project={project}
+          setProject={setProject}
+          sessionId={sessionId}
+          onProjectOpened={startProjectSession}
+          isMoveMode={isMoveMode}
+          setIsMoveMode={setIsMoveMode}
+          selectedItemIds={selectedItemIds}
+          annotationEditor={annotationEditor}
+          annotations={activeAnnotations}
+          onSelectAll={() => setSelectedItemIds(new Set(project.items.map((item) => item.id)))}
+          onClearSelection={() => setSelectedItemIds(new Set())}
+          onBatchRotate={batchRotate}
+          onBatchLayout={batchLayout}
+          onRemoveSelected={removeSelectedItems}
+          onPrintPreview={(options) => { setPrintOptions(options); setViewMode('print-preview') }}
+          isImportModalOpen={isImportModalOpen}
+          pendingImportFiles={pendingImportFiles}
+          onOpenImport={() => onOpenImport()}
+          onCloseImport={onCloseImport}
+        />
         <main className='min-w-0 flex-1 overflow-hidden'>
-          <ImagePreview key={sessionId ?? 'initial'} project={project} setProject={setProject} sessionId={sessionId} setImages={setImages} isMoveMode={isMoveMode}
+          <ImagePreview
+            key={sessionId ?? 'initial'}
+            project={project}
+            setProject={setProject}
+            sessionId={sessionId}
+            setImages={setImages}
+            isMoveMode={isMoveMode}
             annotationEditor={annotationEditor}
-            activeItemId={activeItemId} setActiveItemId={setActiveItemId} selectedItemIds={selectedItemIds}
-            onToggleSelectedItem={toggleSelectedItem} onRemoveItems={removeSelectedItems}/>
+            activeItemId={activeItemId}
+            setActiveItemId={setActiveItemId}
+            selectedItemIds={selectedItemIds}
+            onToggleSelectedItem={toggleSelectedItem}
+            onRemoveItems={removeSelectedItems}
+          />
         </main>
       </div>
       {dragDepth > 0 && <ExternalImageDropOverlay/>}
