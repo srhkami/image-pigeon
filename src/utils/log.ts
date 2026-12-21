@@ -5,7 +5,8 @@ export const CHANGELOG_LIST: Array<TVersionObject> = [
     version: '3.3.1',
     date: '1151220',
     logs: [
-      {color: 'info', text: '改進共用元件的程式碼'},
+      {color: 'new', text: '加入專屬圖標。'},
+      {color: 'info', text: '改進共用元件的程式碼。'},
     ],
   },
   {
