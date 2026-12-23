@@ -88,7 +88,7 @@ test('命令列驗證接受完整圖片內嵌，並以非零退出碼拒絕污�
   const directory = mkdtempSync(join(tmpdir(), 'image-pigeon-singlefile-'))
   try {
     const images = [
-      ['public/Logo.svg', 'image/svg+xml'],
+      ['src/assets/Logo.svg', 'image/svg+xml'],
       ['public/Logo_PH.png', 'image/png'],
       ['public/Logo_TP.png', 'image/png'],
       ['src/assets/line_qrcode.jpg', 'image/jpeg'],

@@ -105,7 +105,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const report = verifySinglefileBuild(resolve(process.argv[2] ?? resolve(root, `release/html-${version}`)))
   const html = readFileSync(report.path, 'utf8')
   const images = [
-    ['public/Logo.svg', 'image/svg+xml'],
+    ['src/assets/Logo.svg', 'image/svg+xml'],
     ['public/Logo_PH.png', 'image/png'],
     ['public/Logo_TP.png', 'image/png'],
     ['src/assets/line_qrcode.jpg', 'image/jpeg'],

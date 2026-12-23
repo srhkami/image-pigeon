@@ -10,7 +10,7 @@ const dataUrl = (name: string, mime: string) =>
   `data:${mime};base64,${readFileSync(new URL(`./public/${name}`, import.meta.url)).toString('base64')}`
 
 function inlinePublicImages(): Plugin {
-  const icon = dataUrl('Logo.svg', 'image/svg+xml')
+  const icon = `data:image/svg+xml;base64,${readFileSync(new URL('./src/assets/Logo.svg', import.meta.url)).toString('base64')}`
   const images = [
     ['Logo_PH.png', dataUrl('Logo_PH.png', 'image/png')],
     ['Logo_TP.png', dataUrl('Logo_TP.png', 'image/png')],
@@ -20,7 +20,7 @@ function inlinePublicImages(): Plugin {
     enforce: 'pre',
     transformIndexHtml: {
       order: 'pre',
-      handler: html => html.replace('href="/Logo.svg"', `href="${icon}"`),
+      handler: html => html.replace('href="/src/assets/Logo.svg?no-inline"', `href="${icon}"`),
     },
     transform(code, id) {
       if (id.split('?')[0] !== introPath) return
